@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram Avalanche — a word game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <svg id="mountains" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <polygon points="0,800 0,640 180,470 340,640 520,520 700,700 880,540 1060,680 1280,560 1280,800" fill="#0d2b30"/>
+    <polygon points="0,800 0,720 240,600 430,720 640,620 860,740 1100,640 1280,730 1280,800" fill="#081e22"/>
+  </svg>
+  <header id="hud">
+    <div class="brand">ANAGRAM AVALANCHE</div>
+    <div class="hud-item"><span class="label">SCORE</span><span id="score" class="value">0</span><span id="gainPop"></span></div>
+    <div class="hud-item"><span class="label">COMBO</span><span id="combo" class="value">x1</span></div>
+    <div class="hud-item"><span class="label">LEVEL</span><span id="level" class="value">1 / 3</span></div>
+    <div class="hud-item danger-item"><span class="label" id="dangerLabel">Safe</span><div id="dangerBar"><i id="dangerFill"></i></div></div>
+  </header>
+  <div id="stage">
+    <div id="wellWrap">
+      <div id="dangerLine"><span>DANGER LINE</span></div>
+      <div id="well"></div>
+      <div id="wordBar"><span class="label">WORD</span><span id="currentWord" class="empty">—</span><span id="wordCount">click tiles or type</span></div>
+    </div>
+    <aside id="side">
+      <div class="panel">
+        <h2>WORDS FOUND</h2>
+        <ul id="foundList"><li class="dim">No words yet — spell your first!</li></ul>
+      </div>
+      <div class="panel">
+        <h2>CONTROLS</h2>
+        <div id="controls">
+          <button id="submitBtn" class="btn primary">SUBMIT &#9166;</button>
+          <button id="clearBtn" class="btn">CLEAR</button>
+          <button id="shuffleBtn" class="btn">SHUFFLE x3</button>
+        </div>
+        <p class="hint">Click tiles or type letters. Enter submits, Backspace undoes, Esc clears. Words that share a letter chain your combo.</p>
+      </div>
+    </aside>
+  </div>
+  <div id="toast"></div>
+  <div id="overlay"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
